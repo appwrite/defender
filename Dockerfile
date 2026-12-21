@@ -10,14 +10,14 @@ COPY tests ./tests
 RUN cargo build --release --locked 2>/dev/null || cargo build --release
 
 # --- official virus DBs (baked into the image) -----------------------------
-FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e AS db
+FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c AS db
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl \
     && rm -rf /var/lib/apt/lists/*
 COPY scripts/download-db.sh /download-db.sh
 RUN chmod +x /download-db.sh && /download-db.sh /var/lib/defender/db
 
 # --- runtime ---------------------------------------------------------------
-FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl \
     && rm -rf /var/lib/apt/lists/* \
     && useradd --system --home /var/lib/defender --shell /usr/sbin/nologin defender
